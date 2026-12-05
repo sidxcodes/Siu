@@ -1,0 +1,540 @@
+[
+  {
+    "slug": "rustbound",
+    "name": "Rustbound",
+    "aliases": [
+      "rust bound",
+      "the game",
+      "3d game",
+      "survival game",
+      "browser game",
+      "truck game"
+    ],
+    "kind": "3D game · three.js",
+    "year": "2026",
+    "tagline": "A top-down 3D survival game where the truck is the progression. It runs in your browser, no install.",
+    "simple": "Rustbound is a 3D survival game that runs in any browser. You fix up a broken pickup truck, scavenge parts and drive across a ruined map while avoiding husks.",
+    "spark": "You start in a scrapyard with a pickup that will not start. Scavenge parts, fix it, upgrade it and drive east to Ridge Outpost, past husks, a toxic stretch of road and nights that need headlights.",
+    "built": "Built with three.js: a rigid-body truck on a two-axle tyre model, survival stats, looting and crafting. The realistic look uses only free assets: Poly Haven photo textures, props and sky lighting, Mixamo characters, and trees baked into lightweight impostors.",
+    "wins": [
+      "11 truck parts, each with its own condition, that change how it drives: power, grip, overheating",
+      "16 husks, 23 lootable containers, 9 goals, day and night, autosave",
+      "The whole game is one HTML file (about 30 MB), checked by a 45-step automated playthrough"
+    ],
+    "tech": [
+      "three.js",
+      "JavaScript",
+      "WebGL",
+      "PBR textures",
+      "Mixamo"
+    ],
+    "repo": "https://github.com/sidxcodes/rustbound",
+    "live": null,
+    "play": "https://sidxcodes.github.io/rustbound/",
+    "itch": "https://zenitsuuu.itch.io/rustbound",
+    "image": "https://sidxcodes.github.io/assets/work/rustbound.jpg",
+    "hard": "Making photo-real assets run smoothly in a browser: trees with millions of leaves are baked into lightweight impostors, the whole game ships as one HTML file, and it drops to a Low preset by itself when the frame rate falls."
+  },
+  {
+    "slug": "hypesift",
+    "name": "HypeSift AI",
+    "aliases": [
+      "hypesift ai",
+      "hype sift",
+      "shorts generator",
+      "video clipper",
+      "shorts",
+      "clipper"
+    ],
+    "kind": "AI · video",
+    "year": "2026",
+    "tagline": "Paste a YouTube link or upload a long video, press AI Generate, get finished shorts ready to post.",
+    "simple": "HypeSift AI turns one long video into short clips ready for Reels, Shorts and TikTok. You paste a link, press one button and get captioned vertical clips with titles and hashtags.",
+    "spark": "Cutting one long video into shorts takes hours of scrubbing, cropping and captioning. Siddharth wanted one button that does it, for free, on his own laptop.",
+    "built": "HypeSift transcribes the video, measures loudness, motion and scene changes, and picks moments that work on their own. Each clip is cut on a complete thought, reframed to vertical around the speaker's face, captioned word by word and given titles and hashtags for six platforms. A browser editor and a plain-English assistant let you change anything.",
+    "wins": [
+      "A 2:53 video becomes 4 captioned, reframed shorts with post copy in 90 s on a laptop GPU",
+      "Every clip gets a 0–100 score with the reasons behind it",
+      "108 tests, including full upload → AI Generate → MP4 runs; costs $0 to run, every model is local"
+    ],
+    "tech": [
+      "Python",
+      "FastAPI",
+      "faster-whisper",
+      "FFmpeg",
+      "OpenCV",
+      "Ollama",
+      "Next.js",
+      "TypeScript"
+    ],
+    "repo": "https://github.com/sidxcodes/HypeSift-AI",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/hypesift.jpg",
+    "hard": "Cutting each clip on a complete thought instead of mid-sentence, and keeping the speaker's face in frame when reframing to vertical, all on a laptop GPU with only local models."
+  },
+  {
+    "slug": "siu",
+    "name": "Siu",
+    "aliases": [
+      "twin ai",
+      "ai twin",
+      "mytwin",
+      "this chatbot",
+      "this bot"
+    ],
+    "kind": "AI · twin assistant",
+    "year": "2026",
+    "tagline": "A twin AI that answers questions about Siddharth's projects, skills and studies from real facts, with sources.",
+    "simple": "Siu is a chatbot that knows Siddharth's résumé and all his projects. Recruiters ask it questions and get honest answers with sources, a guided tour of his work and a job-fit check.",
+    "spark": "Recruiters have a few minutes per candidate and the same questions every time. Siddharth wanted them to get straight, sourced answers any time, without a single made-up fact.",
+    "built": "Siu is a search-first assistant written from scratch in JavaScript. Siddharth's résumé and project READMEs are split into small pieces and ranked with a BM25 search engine he wrote himself; intent rules handle greetings, privacy and contact, and answers are built from the best-matching facts with numbered sources. The same engine runs in a Node server (with an admin panel, SQLite and optional Gemini answers) and directly inside his portfolio page with no server at all.",
+    "wins": [
+      "Every answer cites its sources, and unknown questions get an honest \"I don't know\" instead of a guess",
+      "Simple or technical answers, a guided project tour, follow-up suggestions and a job-fit check",
+      "Runs fully in the browser with no API key, or with a free Gemini key on the server for natural wording"
+    ],
+    "tech": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "SQLite",
+      "React",
+      "Vite",
+      "BM25 search",
+      "Gemini API"
+    ],
+    "repo": "https://github.com/sidxcodes/Siu",
+    "live": "https://sidxcodes.github.io/#siu",
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/siu.jpg",
+    "hard": "Being honest without an AI key: a hand-written BM25 search and intent rules decide what Siu knows, and anything below the confidence bar becomes \"I don't know\" instead of a guess."
+  },
+  {
+    "slug": "tokenomy",
+    "name": "Tokenomy",
+    "aliases": [
+      "token saver",
+      "tokensaver",
+      "llm gateway",
+      "ai gateway",
+      "cost cutter"
+    ],
+    "kind": "AI · infrastructure",
+    "year": "2026",
+    "tagline": "A gateway that cuts a company's AI bill without touching its app.",
+    "simple": "Tokenomy helps a company spend less on AI. It sits in front of their chatbot, answers repeated questions from memory and sends easy questions to a cheaper model.",
+    "spark": "Companies pay for the same AI answer again and again, and send easy questions to their most expensive model.",
+    "built": "Tokenomy sits between an app and its language models and speaks the OpenAI API, so switching is a one-line change. Repeated questions come back from a cache, reworded ones from a smart cache that compares meaning, and a router sends easy questions to a small model and hard ones to a strong one. A dashboard shows spend, savings and every request.",
+    "wins": [
+      "Router picks the cheap or strong model with 96% accuracy on held-out prompts",
+      "\"to Delhi from Mumbai\" and \"from Delhi to Mumbai\" score 0.992 similar; a key-facts guard cut wrong cache hits from 2 in 8 to 0",
+      "Works with the standard openai SDK, including streaming; 25 offline tests and CI that builds the Docker image"
+    ],
+    "tech": [
+      "Python",
+      "FastAPI",
+      "Ollama",
+      "scikit-learn",
+      "SQLite",
+      "React",
+      "Docker"
+    ],
+    "repo": "https://github.com/sidxcodes/TOKENOMY",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/tokenomy.jpg",
+    "hard": "\"to Delhi from Mumbai\" and \"from Delhi to Mumbai\" scored 0.992 similar, so the smart cache would have given the wrong answer. A key-facts guard cut wrong cache hits from 2 in 8 to 0."
+  },
+  {
+    "slug": "taskflow",
+    "name": "TaskFlow",
+    "aliases": [
+      "task flow",
+      "kanban",
+      "project management",
+      "team platform"
+    ],
+    "kind": "Flagship · enterprise",
+    "year": "2026",
+    "tagline": "A project and team platform that behaves like enterprise software, because it is.",
+    "simple": "TaskFlow is a team project manager, like a simpler Jira or Trello, with boards, a calendar, reports, chat and different permissions for admins, managers and members.",
+    "spark": "Teams juggle boards, calendars, chats and reports in different tools, with nobody sure who is allowed to change what.",
+    "built": "Kanban, calendar, dashboards, reports, file sharing and real-time chat in one place, all behind role-based access for Admins, Project Managers and Members. AI insights score project health, hint priorities, balance workload and write summaries.",
+    "wins": [
+      "47 REST endpoints, JWT auth, bcrypt and centralised RBAC",
+      "Socket.IO chat rooms, typing indicators and live board updates",
+      "AI project health scoring, priority hints, workload balancing and LLM summaries"
+    ],
+    "tech": [
+      "Angular 19",
+      "Angular Material",
+      "Express 5",
+      "MongoDB",
+      "Socket.IO",
+      "Chart.js",
+      "Claude API"
+    ],
+    "repo": "https://github.com/sidxcodes/TaskFlow",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/taskflow.jpg",
+    "hard": "Keeping 47 endpoints secure with one central role check (RBAC) for Admins, Project Managers and Members, while chat and board updates stay live over Socket.IO."
+  },
+  {
+    "slug": "beam-share",
+    "name": "Beam Share",
+    "aliases": [
+      "beamshare",
+      "beam",
+      "file transfer",
+      "file sharing",
+      "offline sharing"
+    ],
+    "kind": "Cross-platform · offline",
+    "year": "2026",
+    "tagline": "Fast file transfer between Android, iPhone and Windows, with no internet, no router and no compression.",
+    "simple": "Beam Share sends files and full-quality photos between Android phones, iPhones and Windows laptops with no internet and no router, just a QR code.",
+    "spark": "Sharing files between an Android phone, an iPhone and a Windows laptop usually means the cloud, a cable or squashed photos.",
+    "built": "Pick files, show a QR code, and they beam straight across in any direction. The sender makes its own private Wi-Fi, so it works on a train or a mountain. Native code on each platform: Kotlin Wi-Fi Direct, Swift peer-to-peer Wi-Fi, a C++/WinRT hotspot on Windows.",
+    "wins": [
+      "Own transfer protocol: parallel TLS streams, small files packed together, big files in 4–8 MB pieces",
+      "BLAKE3 on every piece; only a damaged piece is re-sent and a dropped connection resumes",
+      "Tested with 1,003 files + 2.4 GB and two forced disconnects: 0 errors, about 118 MB/s encrypted"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Kotlin",
+      "Swift",
+      "C++/WinRT",
+      "TLS",
+      "BLAKE3"
+    ],
+    "repo": "https://github.com/sidxcodes/beam_share",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/beam-share.jpg",
+    "hard": "Getting three platforms to talk with no router: each needs its own native networking code (Kotlin Wi-Fi Direct, Swift peer-to-peer Wi-Fi, a C++/WinRT hotspot), and every piece is checked with BLAKE3 so a dropped connection can resume."
+  },
+  {
+    "slug": "termguard",
+    "name": "TermGuard",
+    "aliases": [
+      "term guard",
+      "contract checker",
+      "agreement checker",
+      "rent agreement"
+    ],
+    "kind": "AI · document analysis",
+    "year": "2026",
+    "tagline": "Reads your rent agreement or offer letter and marks the lines to question before you sign.",
+    "simple": "TermGuard reads a rent agreement or offer letter and points out the lines worth questioning before you sign, explained in plain English, Hindi or Kannada.",
+    "spark": "People sign agreements they do not fully understand, and the risky line is usually one sentence on page four.",
+    "built": "Upload a PDF, even a phone scan. TermGuard splits it into clauses, checks each against a written red-flag checklist, explains it in plain English, Hindi or Kannada, and lists what a fair agreement should say but yours doesn't. Click a finding and the exact line lights up on the page.",
+    "wins": [
+      "Quote check: a finding only shows if its quote is really in your document, so the AI can't make clauses up",
+      "98% precision, 89% recall on 88 hand-labelled clauses, 0 uncited findings",
+      "Names, Aadhaar, PAN and phones hidden before any AI call; files delete themselves after an hour"
+    ],
+    "tech": [
+      "FastAPI",
+      "PyMuPDF",
+      "Tesseract OCR",
+      "React",
+      "PDF.js",
+      "LLM",
+      "pytest"
+    ],
+    "repo": "https://github.com/sidxcodes/TERMGUARD",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/termguard.jpg",
+    "hard": "Stopping the AI from inventing clauses: a finding is only shown if its exact quote really exists in the document, which gave 0 uncited findings."
+  },
+  {
+    "slug": "blackbox",
+    "name": "BlackBox",
+    "aliases": [
+      "black box",
+      "incident tool",
+      "flight recorder",
+      "postmortem"
+    ],
+    "kind": "SRE · incident tooling",
+    "year": "2026",
+    "tagline": "A flight recorder for outages: what broke, in what order, and the change that probably did it.",
+    "simple": "BlackBox is like an airplane's flight recorder for software outages: it shows what broke, in what order, and which change most likely caused it.",
+    "spark": "During an outage, the answer is buried in tens of thousands of log lines, alerts, deploys and chat messages.",
+    "built": "BlackBox pulls in logs, alerts, deploys and Slack chat, squeezes them into the moments that matter, ranks the changes that might have caused the outage, and drafts a blameless postmortem where every sentence links to its evidence. A chaos lab breaks a demo shop on purpose so every incident has a known answer.",
+    "wins": [
+      "34,033 log lines → 23 timeline items with Drain template mining and z-score spike detection",
+      "Found the real trigger first in 49 of 50 injected incidents, each hiding two decoy deploys",
+      "Postmortem sentences cite event ids that are checked to exist: 100% evidence-linked"
+    ],
+    "tech": [
+      "FastAPI",
+      "SQLite",
+      "Drain3",
+      "React",
+      "vis-timeline",
+      "Alertmanager",
+      "pytest"
+    ],
+    "repo": "https://github.com/sidxcodes/BLACKBOX",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/blackbox.jpg",
+    "hard": "Picking the real cause when every injected incident hides two decoy deploys. BlackBox ranked the true trigger first in 49 of 50 incidents."
+  },
+  {
+    "slug": "potspot",
+    "name": "PotSpot",
+    "aliases": [
+      "pot spot",
+      "pothole",
+      "potholes",
+      "pothole mapper"
+    ],
+    "kind": "AI · computer vision",
+    "year": "2026",
+    "tagline": "Ride with a phone on the handlebar, get back a map of every pothole on the road.",
+    "simple": "PotSpot turns a phone video of your ride into a map of every pothole on the road, so a city knows exactly where to fix.",
+    "spark": "Cities learn about potholes from complaints, one at a time. A commute already passes most of them.",
+    "built": "A fine-tuned YOLO11 model finds potholes in dashcam video, ByteTrack follows each one so it is counted once, and the ride's GPS track puts it on the map with a size estimate and a blurred photo. Repeat rides merge into \"seen 3×\", and a PDF groups the worst ones by road for the city.",
+    "wins": [
+      "Fine-tuned YOLO11n reaches 0.62 mAP50 on held-out photos, 0.86 recall on close potholes",
+      "Tracking turns 1,238 raw detections into 22 map dots with zero double counts",
+      "Caught that 57% of the dataset had near-twin photos and split by twin group so the score is honest"
+    ],
+    "tech": [
+      "Python",
+      "YOLO11",
+      "ByteTrack",
+      "OpenCV",
+      "FastAPI",
+      "React",
+      "Leaflet"
+    ],
+    "repo": "https://github.com/sidxcodes/POTSPOT",
+    "live": "https://sidxcodes.github.io/POTSPOT/",
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/potspot.jpg",
+    "hard": "57% of the dataset had near-twin photos, so a normal split would have inflated the score. He split by twin group to keep the test honest, and used tracking so each pothole is counted once."
+  },
+  {
+    "slug": "crowdmate",
+    "name": "CrowdMate",
+    "aliases": [
+      "crowd mate",
+      "queue app",
+      "virtual queue",
+      "lost person"
+    ],
+    "kind": "PWA · real-time",
+    "year": "2026",
+    "tagline": "One QR code for crowded places: virtual queues and lost-person safety tags.",
+    "simple": "CrowdMate gives crowded places one QR code for virtual queues and for safety tags that help reunite lost children or elders with their family.",
+    "spark": "Long queues at temples, hospitals and fairs, and families who get separated in the crowd.",
+    "built": "Scan a QR, get a live token, go get chai. If a child or elder gets separated, whoever finds them scans their tag and the family is alerted instantly, without either side seeing a phone number.",
+    "wins": [
+      "TypeScript sync engine: offline outbox, idempotent ops, backoff with jitter, heartbeats",
+      "Works on dropping networks: service worker, IndexedDB, ETag caching",
+      "69 automated tests (Vitest + Playwright) including WCAG 2.2 AA scans"
+    ],
+    "tech": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "WebSocket",
+      "IndexedDB",
+      "Vitest",
+      "Playwright"
+    ],
+    "repo": "https://github.com/sidxcodes/CrowdMate",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/crowdmate.jpg",
+    "hard": "Working on dropping networks: an offline outbox, idempotent operations and backoff with jitter, so no queue token is lost or doubled."
+  },
+  {
+    "slug": "humanize-ai",
+    "name": "Humanize AI",
+    "aliases": [
+      "humanize",
+      "humanizer",
+      "paraphraser",
+      "rewriter",
+      "writing tool"
+    ],
+    "kind": "AI · writing tools",
+    "year": "2026",
+    "tagline": "A free writing suite that rewrites sentence by sentence and tells you why.",
+    "simple": "Humanize AI rewrites stiff or AI-sounding writing so it reads naturally, and shows the reason for every change it makes.",
+    "spark": "Rewriting tools change your text without saying why, and their free plans stop after a paragraph.",
+    "built": "Paste a stiff draft and pick one of ten modes. Each changed sentence is marked; click it to see the reason and keep your original if you prefer it. Also a grammar checker, a summarizer, a \"My voice\" mode that copies your style, and a Word rewriter with change requests and version history.",
+    "wins": [
+      "Edits the .docx itself: headings, lists, tables and references stay untouched",
+      "Change requests like \"make the Methodology more formal\" only touch that section",
+      "1,500 words free instead of 125, 10 modes, compare modes side by side"
+    ],
+    "tech": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Gemini API",
+      "JSZip"
+    ],
+    "repo": "https://github.com/sidxcodes/HUMANIZE-AI",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/humanize-ai.jpg",
+    "hard": "Editing the Word file itself instead of a text copy, so headings, lists, tables and references survive every rewrite."
+  },
+  {
+    "slug": "qualify-milk",
+    "name": "Qualify Milk",
+    "aliases": [
+      "qualify milk",
+      "milk",
+      "milk quality"
+    ],
+    "kind": "Machine learning",
+    "year": "2026",
+    "tagline": "Predicts milk quality from seven lab readings, and refuses to fake its accuracy.",
+    "simple": "Qualify Milk predicts milk quality from seven lab readings, and is honest about how accurate it really is.",
+    "spark": "976 of the dataset's 1,059 rows were exact duplicates, so a normal train-test split scored a fake 100%.",
+    "built": "Move the sliders and the grade updates live with confidence and plain-language notes. A Flask app with accounts, saved history, a confusion matrix and feature importance.",
+    "wins": [
+      "Compared 10 models three ways, including grouped CV on truly unseen samples",
+      "Honest best: about 88% on unseen data, instead of a leaky 100%"
+    ],
+    "tech": [
+      "Python",
+      "scikit-learn",
+      "pandas",
+      "Flask",
+      "SQLAlchemy"
+    ],
+    "repo": "https://github.com/sidxcodes/Qualify-Milk",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/qualify-milk.jpg",
+    "hard": "976 of the 1,059 rows were exact duplicates, so a normal split scored a fake 100%. Grouped cross-validation on truly unseen samples gave the honest figure of about 88%."
+  },
+  {
+    "slug": "pixelstore",
+    "name": "PixelStore",
+    "aliases": [
+      "pixel store",
+      "game store",
+      "gaming store",
+      "e-commerce",
+      "ecommerce",
+      "shop"
+    ],
+    "kind": "MERN · e-commerce",
+    "year": "2026",
+    "tagline": "A gaming store with a street-poster arcade look and a backend that can't be fooled.",
+    "simple": "PixelStore is an online gaming store with an arcade poster look, a cart, checkout, order tracking and an admin dashboard.",
+    "spark": "Shops that trust the price the browser sends, and sell the last unit twice.",
+    "built": "Store, cart, checkout, order tracking, wishlist, reviews and a full admin dashboard. Every screen is animated, every price is checked on the server.",
+    "wins": [
+      "Server-side pricing and atomic stock reservation: no overselling the last unit",
+      "Mouse-reactive poster wall, 3D-tilt cards, instant search on /",
+      "Admin: revenue chart, top sellers, order status flow, one-click 67-item catalogue"
+    ],
+    "tech": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+      "Framer Motion"
+    ],
+    "repo": "https://github.com/sidxcodes/PixelStore",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/pixelstore.jpg",
+    "hard": "Never trusting the browser: prices are checked on the server and stock is reserved atomically, so the last unit can't be sold twice."
+  },
+  {
+    "slug": "paroh",
+    "name": "Paroh",
+    "aliases": [
+      "paroh twin",
+      "digital twin",
+      "hackathon project"
+    ],
+    "kind": "Hackathon · AI",
+    "year": "2026",
+    "tagline": "A privacy-first digital twin that learns a student only from what they approve.",
+    "simple": "Paroh is a digital twin for students, built at a hackathon, that learns only from facts the student approves and helps them plan their week.",
+    "spark": "Built from scratch at GATEWAYS 2026 in a team of four, with Siddharth as the front-end lead.",
+    "built": "The twin asks questions out loud, turns answers into candidate facts behind a consent gate, simulates \"what if\" choices with real numbers and speaks its advice. Siddharth owned the front end: the living line-art twin, the visual data stories and the voice UI.",
+    "wins": [
+      "Consent-first loop: every fact is approved before the twin learns it",
+      "Animated twin that mouths speech, plus heatmaps, fidelity and what-if views"
+    ],
+    "tech": [
+      "TypeScript",
+      "React",
+      "Voice UI",
+      "LLM",
+      "Vercel"
+    ],
+    "repo": "https://github.com/sidxcodes/paroh-twin",
+    "live": "https://paroh-twin.vercel.app",
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/paroh.jpg",
+    "hard": "Building a working twin from scratch within a hackathon, with a consent gate so it learns only the facts the student approves."
+  },
+  {
+    "slug": "habit-tracker",
+    "name": "Habit Tracker",
+    "aliases": [
+      "habit tracker",
+      "habittracker",
+      "habits",
+      "digital sanctuary",
+      "android app"
+    ],
+    "kind": "Native Android",
+    "year": "2026",
+    "tagline": "\"Digital Sanctuary\": a calm habit app with streaks, progress and a mood journal.",
+    "simple": "Habit Tracker is a calm Android app for building daily habits, with streaks, progress charts and a mood journal.",
+    "spark": "My MCA mini project, built with Megha Raykar.",
+    "built": "Daily focus ring, one-tap completion, current and longest streaks, weekly overview and a journal with moods, in soft-blue Material 3 with dark mode.",
+    "wins": [
+      "MVVM with ViewModels, repositories, Coroutines and Flow",
+      "Room database, DataStore preferences, onboarding and auth flow"
+    ],
+    "tech": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Material 3",
+      "Room",
+      "MVVM"
+    ],
+    "repo": "https://github.com/sidxcodes/HabitTracker",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/habit-tracker.jpg",
+    "hard": "Keeping streaks and progress correct day after day, with a clean MVVM structure, a Room database and Kotlin Flow."
+  }
+]

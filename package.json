@@ -1,0 +1,26 @@
+{
+  "name": "siu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Siu, Siddharth Bhat's twin AI: answers recruiters about his projects, skills and studies from real facts, with sources.",
+  "author": "Siddharth Bhat",
+  "license": "MIT",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "knowledge": "node scripts/build-knowledge.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build client",
+    "start": "node server/index.js",
+    "test": "node --test --test-reporter=spec \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.3.5"
+  }
+}

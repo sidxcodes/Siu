@@ -1,0 +1,42 @@
+{
+  "name": "Siddharth Bhat",
+  "first_name": "Siddharth",
+  "ai_name": "Siu",
+  "headline": "MCA student and full-stack developer",
+  "pitch": "He turns ideas into working software, faster and leaner with AI.",
+  "summary": "Siddharth is an MCA student and full-stack developer who enjoys turning real-world problems into working apps. He has built and shipped 15 projects across web, mobile (Android, iOS and Windows), AI and machine learning, and games: from speech-to-text and computer vision to local LLMs and a 3D browser game, usually with tests and CI.",
+  "looking_for": "Full-stack or AI developer internships now, and full-time roles after his MCA in 2027.",
+  "email": "pbhat554@gmail.com",
+  "linkedin": "https://linkedin.com/in/siddharthxcoder",
+  "github": "https://github.com/sidxcodes",
+  "hackerrank": "https://www.hackerrank.com/profile/pbhat554",
+  "portfolio": "https://sidxcodes.github.io",
+  "resume_url": "https://sidxcodes.github.io/assets/Siddharth-Bhat-Resume.pdf",
+  "education": [
+    { "degree": "Master of Computer Applications (MCA)", "school": "St Aloysius (Deemed to be University), AIMIT, Mangaluru", "when": "Jul 2025 to 2027 (expected)" },
+    { "degree": "Bachelor of Computer Applications (BCA)", "school": "Shivaji College, Karwar", "when": "2023 to May 2025", "result": "CGPA 8.2 out of 10, Distinction" }
+  ],
+  "experience": [
+    { "role": "AI/ML Intern", "org": "ZetaCoding Innovative Solutions", "when": "Jan 2025 to Mar 2025", "points": ["Built Flask web applications in Python with page routing, database connections and reusable backend code for an AI/ML project.", "Connected ML models to the web app and debugged issues end to end, from data handling to the final output."] }
+  ],
+  "hackathons": ["GATEWAYS 2026: front-end lead in a team of four, building Paroh (a privacy-first digital twin for students) from scratch."],
+  "skills": {
+    "Languages": ["Python", "TypeScript", "JavaScript", "Kotlin", "Dart", "SQL"],
+    "Front end": ["React", "Next.js", "Angular", "Flutter", "Jetpack Compose", "three.js", "HTML", "CSS"],
+    "Back end": ["Node.js", "Express", "FastAPI", "Flask", "Socket.IO", "REST APIs", "JWT"],
+    "Data and AI": ["MongoDB", "MySQL", "SQLite", "scikit-learn", "OpenCV", "YOLO", "Whisper", "Ollama", "LLMs"],
+    "Tools": ["Git", "GitHub Actions", "Docker", "pytest", "Playwright", "Vitest", "FFmpeg", "Linux"]
+  },
+  "hobbies": ["Discovering how things work", "Playing games", "Coding", "Solving problems", "Studying new technologies", "Turning what he imagines into real things with code"],
+  "languages": ["English", "Hindi", "Konkani"],
+  "soft_skills": ["Problem solving", "Adaptability", "Self-learning", "Communication", "Team coordination", "Attention to detail"],
+  "tour": ["rustbound", "hypesift", "tokenomy", "taskflow", "beam-share", "termguard", "blackbox"],
+  "suggested": [
+    "Give me a quick tour of his projects",
+    "What is HypeSift AI?",
+    "Which project shows real-time work?",
+    "What is his tech stack?",
+    "Is he open to internships?",
+    "What does he do outside coding?"
+  ]
+}
