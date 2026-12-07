@@ -186,6 +186,46 @@
     "hard": "Keeping 47 endpoints secure with one central role check (RBAC) for Admins, Project Managers and Members, while chat and board updates stay live over Socket.IO."
   },
   {
+    "slug": "pulse",
+    "name": "PULSE",
+    "aliases": [
+      "pulse app",
+      "players united",
+      "players united for leagues sports and events",
+      "sports map",
+      "game finder",
+      "pickup games",
+      "find players",
+      "huddle"
+    ],
+    "kind": "MERN · real-time map",
+    "year": "2026",
+    "tagline": "Players United for Leagues, Sports & Events: see who's playing near you right now, and walk over and join.",
+    "simple": "PULSE is a web app that shows sports and gaming sessions happening near you on a live map, so you can walk over and join one, host your own, book a session at a nearby club and chat with the other players.",
+    "spark": "Gully cricket, five-a-side and ranked lobbies happen all over town every evening, but you only hear about them after they're over.",
+    "built": "A live map of games happening now and later: pulsing pins for live games, team matches where you pick a side, bookable club sessions, and group chat for every game, club and sport. Check-in only works within 300 m of the pin, which feeds a reliability score, and teammates give kudos after the game. One command runs it: if MongoDB isn't installed, it starts its own.",
+    "wins": [
+      "Socket.IO keeps every map and chat live: new games, joins, reactions and \"is typing…\" show up instantly",
+      "Age-range rules, an atomic last-spot guard so two people can't take the same place, and 300 m GPS check-in",
+      "27 end-to-end checks and 17 unit tests; demo pins are checked against the map so none land on water"
+    ],
+    "tech": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Socket.IO",
+      "Leaflet",
+      "OpenStreetMap"
+    ],
+    "repo": "https://github.com/sidxcodes/pulse",
+    "live": null,
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/pulse.jpg",
+    "hard": "Keeping every map and chat in sync in real time with Socket.IO, while making sure two people can't grab the last spot in a game at the same moment: joining is a single atomic MongoDB update that only succeeds if a place is still free."
+  },
+  {
     "slug": "beam-share",
     "name": "Beam Share",
     "aliases": [

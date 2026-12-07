@@ -20,7 +20,7 @@ const LIST = [
   ["Git", "Tools", "github", "version control"], ["GitHub Actions", "Tools", "ci", "ci/cd", "cicd", "continuous integration"], ["Docker", "Tools", "containers"],
   ["Kubernetes", "Tools", "k8s"], ["AWS", "Tools", "amazon web services"], ["Azure", "Tools"], ["GCP", "Tools", "google cloud"], ["Linux", "Tools", "ubuntu", "bash", "shell"],
   ["pytest", "Testing"], ["Playwright", "Testing"], ["Vitest", "Testing", "jest"], ["Automated testing", "Testing", "unit testing", "unit tests", "test automation", "automated tests", "tdd"], ["FFmpeg", "Tools", "ffmpeg"],
-  ["Figma", "Design"], ["Accessibility", "Front end", "wcag", "a11y"], ["PWA", "Front end", "progressive web app", "service worker"],
+  ["Figma", "Design"], ["Accessibility", "Front end", "wcag", "a11y"], ["PWA", "Front end", "progressive web app", "service worker"], ["Leaflet", "Front end", "leaflet.js", "leafletjs", "openstreetmap"],
 ];
 export const SKILLS = LIST.map(([name, cat, ...aliases]) => ({ name, cat, keys: [name, ...aliases].map(normalize).filter((k) => k.length > 1 && k !== "go") }));
 const BY_NAME = new Map(SKILLS.map((s) => [s.name, s]));
@@ -49,7 +49,7 @@ export function projectSkills(p) {
 
 // Topics visitors ask about that are not one tool: "which project shows real-time work?"
 export const TOPICS = [
-  { name: "real-time work", keys: ["real time", "realtime", "live update", "live updates", "websocket", "websockets", "socket"], projects: ["taskflow", "crowdmate", "hypesift"] },
+  { name: "real-time work", keys: ["real time", "realtime", "live update", "live updates", "websocket", "websockets", "socket"], projects: ["taskflow", "pulse", "crowdmate", "hypesift"] },
   { name: "AI and LLMs", keys: ["ai", "llm", "llms", "generative", "genai", "language model", "language models", "gpt", "rag"], projects: ["hypesift", "tokenomy", "termguard", "humanize-ai", "paroh", "taskflow"] },
   { name: "machine learning", keys: ["machine learning", "ml", "model training", "data science", "predict", "prediction"], projects: ["qualify-milk", "potspot", "tokenomy", "blackbox"] },
   { name: "computer vision", keys: ["computer vision", "vision", "image", "images", "object detection", "video"], projects: ["potspot", "hypesift"] },
@@ -57,8 +57,9 @@ export const TOPICS = [
   { name: "games and 3D", keys: ["game", "games", "gaming", "3d", "graphics", "webgl"], projects: ["rustbound", "pixelstore"] },
   { name: "testing and quality", keys: ["testing", "tests", "test", "quality", "ci", "automated tests", "tdd"], projects: ["hypesift", "crowdmate", "tokenomy", "rustbound", "termguard", "blackbox"] },
   { name: "security and privacy", keys: ["security", "secure", "privacy", "private", "encryption", "auth", "authentication", "rbac"], projects: ["beam-share", "termguard", "taskflow", "paroh"] },
+  { name: "maps and location", keys: ["map", "maps", "location", "locations", "gps", "geolocation", "geospatial", "nearby"], projects: ["pulse", "potspot"] },
   { name: "offline-first apps", keys: ["offline", "no internet", "offline first"], projects: ["beam-share", "crowdmate"] },
-  { name: "full-stack web apps", keys: ["full stack", "fullstack", "web app", "web apps", "mern", "e commerce", "ecommerce"], projects: ["taskflow", "pixelstore", "humanize-ai", "crowdmate"] },
+  { name: "full-stack web apps", keys: ["full stack", "fullstack", "web app", "web apps", "mern", "e commerce", "ecommerce"], projects: ["taskflow", "pulse", "pixelstore", "humanize-ai", "crowdmate"] },
   { name: "backend and APIs", keys: ["backend", "back end", "api", "apis", "server", "rest"], projects: ["taskflow", "tokenomy", "blackbox", "termguard"] },
   { name: "DevOps and incident tooling", keys: ["devops", "sre", "incident", "incidents", "outage", "outages", "monitoring", "logs"], projects: ["blackbox", "tokenomy"] },
   { name: "team work", keys: ["team", "teamwork", "collaboration", "hackathon"], projects: ["paroh", "habit-tracker"] },
