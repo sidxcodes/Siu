@@ -42,7 +42,7 @@ export function jobFit(jd, { profile, projects, resume }) {
 
   const n = normalize(text);
   const notes = [];
-  if (/\b(\d+)\s*(\+|plus)?\s*years?\b/.test(n) && !/\b0\s*(to|-)\s*\d\s*years?\b/.test(n)) notes.push("The role asks for years of experience. Siddharth is an MCA student (graduating 2027) with a three-month AI/ML internship, and he makes up for it with 16 shipped projects, most with tests and CI.");
+  if (/\b(\d+)\s*(\+|plus)?\s*years?\b/.test(n) && !/\b0\s*(to|-)\s*\d\s*years?\b/.test(n)) notes.push("The role asks for years of experience. Siddharth is an MCA student (graduating 2027) with a three-month AI/ML internship, and he makes up for it with 20 shipped projects, most with tests and CI.");
   if (/\b(intern|internship|fresher|graduate|entry level|junior|trainee)\b/.test(n)) notes.push("This is an entry-level or internship role, which is exactly what Siddharth is looking for.");
 
   const verdict = !total ? "I couldn't find any skills in that text. Paste the full job description, including the requirements."

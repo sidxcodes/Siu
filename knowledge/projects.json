@@ -163,11 +163,11 @@
     "tagline": "A project and team platform that behaves like enterprise software, because it is.",
     "simple": "TaskFlow is a team project manager, like a simpler Jira or Trello, with boards, a calendar, reports, chat and different permissions for admins, managers and members.",
     "spark": "Teams juggle boards, calendars, chats and reports in different tools, with nobody sure who is allowed to change what.",
-    "built": "Kanban, calendar, dashboards, reports, file sharing and real-time chat in one place, all behind role-based access for Admins, Project Managers and Members. AI insights score project health, hint priorities, balance workload and write summaries.",
+    "built": "Kanban, calendar, dashboards, reports, file sharing and real-time chat in one place, all behind role-based access for Admins, Project Managers and Members. Notifications and an activity timeline show what changed in each project.",
     "wins": [
-      "47 REST endpoints, JWT auth, bcrypt and centralised RBAC",
-      "Socket.IO chat rooms, typing indicators and live board updates",
-      "AI project health scoring, priority hints, workload balancing and LLM summaries"
+      "25 REST endpoints, JWT auth, bcrypt and role checks on the server",
+      "Socket.IO chat rooms, typing indicators and live notifications",
+      "Calendar of deadlines, activity timeline, file uploads and CI on GitHub Actions"
     ],
     "tech": [
       "Angular 19",
@@ -176,14 +176,14 @@
       "MongoDB",
       "Socket.IO",
       "Chart.js",
-      "Claude API"
+      "JWT"
     ],
     "repo": "https://github.com/sidxcodes/TaskFlow",
     "live": null,
     "play": null,
     "itch": null,
     "image": "https://sidxcodes.github.io/assets/work/taskflow.jpg",
-    "hard": "Keeping 47 endpoints secure with one central role check (RBAC) for Admins, Project Managers and Members, while chat and board updates stay live over Socket.IO."
+    "hard": "Keeping 25 endpoints secure with role checks on the server for Admins, Project Managers and Members, while chat and notifications stay live over Socket.IO."
   },
   {
     "slug": "pulse",
@@ -224,6 +224,158 @@
     "itch": null,
     "image": "https://sidxcodes.github.io/assets/work/pulse.jpg",
     "hard": "Keeping every map and chat in sync in real time with Socket.IO, while making sure two people can't grab the last spot in a game at the same moment: joining is a single atomic MongoDB update that only succeeds if a place is still free."
+  },
+  {
+    "slug": "codeladder",
+    "name": "CodeLadder",
+    "aliases": [
+      "code ladder",
+      "codeforge studio",
+      "codeforge",
+      "coding practice platform",
+      "leetcode clone",
+      "online judge",
+      "coding platform"
+    ],
+    "kind": "Full-stack · developer tools",
+    "year": "2026",
+    "tagline": "LeetCode, HackerRank and a coding course in one place: lessons, judged problems with hidden tests, debug labs and timed mock interviews.",
+    "simple": "CodeLadder is a website to learn and practise coding. It has lessons, practice problems that check your answer against hidden tests, bug-fixing labs and timed mock interviews, and it shows which topics you are weak at.",
+    "spark": "Learning, practice and interview prep live on three different sites, and none of them tells you which pattern you keep getting wrong.",
+    "built": "A judge that runs JavaScript, TypeScript, Python 3.14 and SQL right in the browser, each in its own worker with a hard time limit, so an infinite loop never freezes the page. Lessons unlock level by level, every problem has a three-step hint ladder and an editorial, and a mastery heatmap with a next-step engine shows what to study next. There is also a timed assessment mode with a skill report, a Python visualizer and a studio for writing your own problems.",
+    "wins": [
+      "37 problems with 117 hidden tests, 12 debug and project labs, and 31 lessons over 4 levels",
+      "Python errors point at your own line, and SQL hidden data catches traps like NOT IN with a NULL",
+      "146 automated tests run every reference solution in both JavaScript and Python"
+    ],
+    "tech": [
+      "React",
+      "Python",
+      "SQLite",
+      "Pyodide",
+      "Web Workers",
+      "CodeMirror 6",
+      "Vitest"
+    ],
+    "repo": "https://github.com/sidxcodes/CodeLadder",
+    "live": "https://sidxcodes.github.io/CodeLadder/",
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/codeladder.jpg",
+    "hard": "Running untrusted code safely in a browser tab: every run happens in a Web Worker with a hard time limit, and when code loops forever the worker is stopped and restarted, so the page never freezes. Python (Pyodide) and SQLite run as WebAssembly in their own workers."
+  },
+  {
+    "slug": "webhookos",
+    "name": "WebhookOS",
+    "aliases": [
+      "webhook os",
+      "webhook gateway",
+      "webhooks",
+      "dead letter queue",
+      "dlq",
+      "svix",
+      "hookdeck",
+      "webhook delivery"
+    ],
+    "kind": "Backend · reliability",
+    "year": "2026",
+    "tagline": "A webhook delivery control plane, like Svix or Hookdeck: signed deliveries, smart retries, a dead-letter queue and safe replay.",
+    "simple": "WebhookOS is a control panel for webhooks, the automatic messages one app sends another when something happens. It signs every message, retries when the other side is down, and keeps failed messages safe so they can be fixed and sent again.",
+    "spark": "When one app sends webhooks to another, a receiver that is down, slow or rejecting the payload means lost events, retry storms and nobody knowing why.",
+    "built": "Producers publish events; WebhookOS blocks duplicates with idempotency keys, fans each event out to every subscribed endpoint, signs it to the Standard Webhooks spec and retries failures with full-jitter backoff. A circuit breaker protects failing receivers, and events that use up their retries land in a dead-letter queue, where an AI diagnoser explains the failure and writes a JSON patch before a rate-limited replay.",
+    "wins": [
+      "Real HMAC-SHA256 signatures that match the official Standard Webhooks test vector, with zero-downtime secret rotation",
+      "Retry rules per status code (410 disables, 429 honours Retry-After, other 4xx go straight to the DLQ), a circuit breaker and per-tenant rate limits",
+      "Framework-free delivery engine with 21 unit tests; sandbox receivers really verify every signature"
+    ],
+    "tech": [
+      "React",
+      "JavaScript",
+      "Web Crypto",
+      "HMAC-SHA256",
+      "Vitest"
+    ],
+    "repo": "https://github.com/sidxcodes/WebhookOS",
+    "live": "https://sidxcodes.github.io/WebhookOS/",
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/webhookos.jpg",
+    "hard": "Deciding which failures are worth retrying: a 400 will never succeed on retry, but a 503 or a timeout usually will. Each status code has its own rule, retries use full jitter so receivers are not hit by retry storms, and the webhook id stays the same on every retry so receivers can drop duplicates."
+  },
+  {
+    "slug": "cronforge",
+    "name": "CronForge",
+    "aliases": [
+      "cron forge",
+      "workflow engine",
+      "saga orchestrator",
+      "saga",
+      "temporal",
+      "durable workflows",
+      "orchestrator",
+      "event sourcing"
+    ],
+    "kind": "Backend · workflow engine",
+    "year": "2026",
+    "tagline": "A durable workflow and saga engine, like Temporal: multi-step jobs finish even across crashes, or undo every step cleanly.",
+    "simple": "CronForge runs long, multi-step jobs, like taking an order, safely. If the computer running a job crashes, another one carries on from where it stopped. If a step fails for good, it undoes the earlier steps so nothing is left half-done.",
+    "spark": "An order that charges the card, reserves stock and books shipping can fail halfway. Without care you end up charged with no order, or with stock held forever.",
+    "built": "Workflow state is never stored directly: an append-only event history is folded back into state by pure functions, so when a worker crashes another one replays the history and carries on without repeating finished steps. Each step registers its undo action before it runs, and a failure rolls back in strict reverse order. Durable timers, human approvals, retries with backoff and versioned workflows are built in.",
+    "wins": [
+      "Crash recovery with worker leases: crash a worker mid-run and another replays the history and finishes the job",
+      "An idempotency key per step, so a crash after a side effect never charges or books twice; rollback in strict LIFO order",
+      "Framework-free engine with 26 unit tests, including one that proves replay rebuilds exactly the live state"
+    ],
+    "tech": [
+      "React",
+      "JavaScript",
+      "Event sourcing",
+      "Saga pattern",
+      "Vitest"
+    ],
+    "repo": "https://github.com/sidxcodes/CronForge",
+    "live": "https://sidxcodes.github.io/CronForge/",
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/cronforge.jpg",
+    "hard": "Making replay deterministic: the only randomness, the retry jitter, is decided once and written into the event history, so replaying after a crash never re-rolls it and every worker rebuilds exactly the same state."
+  },
+  {
+    "slug": "jobshield",
+    "name": "JobShield",
+    "aliases": [
+      "job shield",
+      "fake job detector",
+      "fake job posting detector",
+      "job scam",
+      "scam detector",
+      "fake jobs",
+      "fraud detection"
+    ],
+    "kind": "Machine learning · safety",
+    "year": "2026",
+    "tagline": "Paste a job ad and get a scam risk score, the red flags it found and the words that made the model decide.",
+    "simple": "JobShield checks a job ad for signs of a scam. You paste the ad and it gives a risk score, lists the warning signs it found and shows which words made it look suspicious.",
+    "spark": "Fake job ads ask freshers for a registration fee, move the chat to WhatsApp and ask for Aadhaar or OTPs. Most people find out only after they have paid.",
+    "built": "A TF-IDF and logistic regression model trained on 17,580 real and fake job posts, plus red-flag rules for Indian job scams that the 2012 to 2014 dataset does not cover. Every word's push towards fake or real is shown, so the verdict can be explained. The model runs right in the browser, and a Flask REST API gives the same checks to other apps.",
+    "wins": [
+      "97.2% precision and 93.5% PR-AUC on 3,516 posts it never saw; only 4 false alarms among 3,345 real posts",
+      "8 rule groups for upfront fees, WhatsApp-only contact, task scams and Aadhaar or OTP requests; they fire on only 7 of 17,014 real posts",
+      "Beat Naive Bayes and matched a linear SVM, with settings picked by 5-fold cross validation on training data only"
+    ],
+    "tech": [
+      "Python",
+      "scikit-learn",
+      "Flask",
+      "JavaScript",
+      "pytest"
+    ],
+    "repo": "https://github.com/sidxcodes/JobShield",
+    "live": "https://sidxcodes.github.io/JobShield/",
+    "play": null,
+    "itch": null,
+    "image": "https://sidxcodes.github.io/assets/work/jobshield.jpg",
+    "hard": "Only about 5% of posts are fake, so accuracy is misleading. The model is judged on precision and PR-AUC instead, the decision threshold was picked with cross validation on training data only, and the test set was used once."
   },
   {
     "slug": "beam-share",

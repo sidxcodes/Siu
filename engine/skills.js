@@ -20,7 +20,7 @@ const LIST = [
   ["Git", "Tools", "github", "version control"], ["GitHub Actions", "Tools", "ci", "ci/cd", "cicd", "continuous integration"], ["Docker", "Tools", "containers"],
   ["Kubernetes", "Tools", "k8s"], ["AWS", "Tools", "amazon web services"], ["Azure", "Tools"], ["GCP", "Tools", "google cloud"], ["Linux", "Tools", "ubuntu", "bash", "shell"],
   ["pytest", "Testing"], ["Playwright", "Testing"], ["Vitest", "Testing", "jest"], ["Automated testing", "Testing", "unit testing", "unit tests", "test automation", "automated tests", "tdd"], ["FFmpeg", "Tools", "ffmpeg"],
-  ["Figma", "Design"], ["Accessibility", "Front end", "wcag", "a11y"], ["PWA", "Front end", "progressive web app", "service worker"], ["Leaflet", "Front end", "leaflet.js", "leafletjs", "openstreetmap"],
+  ["Figma", "Design"], ["Accessibility", "Front end", "wcag", "a11y"], ["PWA", "Front end", "progressive web app", "service worker"], ["Web Workers", "Front end", "web worker", "webworkers"], ["WebAssembly", "Front end", "wasm", "pyodide"], ["CodeMirror", "Front end", "codemirror 6", "code editor"], ["Event sourcing", "Back end", "event-sourcing", "event sourced", "append-only log"], ["Webhooks", "Back end", "webhook", "standard webhooks", "hmac"], ["Leaflet", "Front end", "leaflet.js", "leafletjs", "openstreetmap"],
 ];
 export const SKILLS = LIST.map(([name, cat, ...aliases]) => ({ name, cat, keys: [name, ...aliases].map(normalize).filter((k) => k.length > 1 && k !== "go") }));
 const BY_NAME = new Map(SKILLS.map((s) => [s.name, s]));
@@ -50,17 +50,20 @@ export function projectSkills(p) {
 // Topics visitors ask about that are not one tool: "which project shows real-time work?"
 export const TOPICS = [
   { name: "real-time work", keys: ["real time", "realtime", "live update", "live updates", "websocket", "websockets", "socket"], projects: ["taskflow", "pulse", "crowdmate", "hypesift"] },
-  { name: "AI and LLMs", keys: ["ai", "llm", "llms", "generative", "genai", "language model", "language models", "gpt", "rag"], projects: ["hypesift", "tokenomy", "termguard", "humanize-ai", "paroh", "taskflow"] },
-  { name: "machine learning", keys: ["machine learning", "ml", "model training", "data science", "predict", "prediction"], projects: ["qualify-milk", "potspot", "tokenomy", "blackbox"] },
+  { name: "AI and LLMs", keys: ["ai", "llm", "llms", "generative", "genai", "language model", "language models", "gpt", "rag"], projects: ["hypesift", "tokenomy", "termguard", "humanize-ai", "paroh"] },
+  { name: "machine learning", keys: ["machine learning", "ml", "model training", "data science", "predict", "prediction"], projects: ["jobshield", "qualify-milk", "potspot", "tokenomy", "blackbox"] },
   { name: "computer vision", keys: ["computer vision", "vision", "image", "images", "object detection", "video"], projects: ["potspot", "hypesift"] },
   { name: "mobile apps", keys: ["mobile", "android", "ios", "iphone", "phone app", "phone apps", "app store"], projects: ["beam-share", "habit-tracker", "crowdmate"] },
   { name: "games and 3D", keys: ["game", "games", "gaming", "3d", "graphics", "webgl"], projects: ["rustbound", "pixelstore"] },
-  { name: "testing and quality", keys: ["testing", "tests", "test", "quality", "ci", "automated tests", "tdd"], projects: ["hypesift", "crowdmate", "tokenomy", "rustbound", "termguard", "blackbox"] },
-  { name: "security and privacy", keys: ["security", "secure", "privacy", "private", "encryption", "auth", "authentication", "rbac"], projects: ["beam-share", "termguard", "taskflow", "paroh"] },
+  { name: "testing and quality", keys: ["testing", "tests", "test", "quality", "ci", "automated tests", "tdd"], projects: ["codeladder", "hypesift", "cronforge", "webhookos", "crowdmate", "tokenomy", "rustbound", "termguard", "blackbox"] },
+  { name: "security and privacy", keys: ["security", "secure", "privacy", "private", "encryption", "auth", "authentication", "rbac"], projects: ["beam-share", "webhookos", "termguard", "taskflow", "paroh"] },
   { name: "maps and location", keys: ["map", "maps", "location", "locations", "gps", "geolocation", "geospatial", "nearby"], projects: ["pulse", "potspot"] },
+  { name: "distributed systems and reliability", keys: ["distributed systems", "distributed system", "reliability", "fault tolerance", "retries", "retry", "idempotency", "idempotent", "saga", "sagas", "workflow engine", "durable workflows", "event sourcing", "webhook", "webhooks", "message queue", "dead letter queue", "dlq", "circuit breaker", "system design"], projects: ["webhookos", "cronforge", "tokenomy", "blackbox"] },
+  { name: "developer tools and coding practice", keys: ["developer tools", "dev tools", "coding practice", "online judge", "leetcode", "hackerrank", "code editor", "compiler", "interview prep", "edtech"], projects: ["codeladder", "blackbox"] },
+  { name: "fraud and scam detection", keys: ["fraud", "fraud detection", "scam", "scams", "fake job", "fake jobs", "spam", "trust and safety"], projects: ["jobshield", "termguard"] },
   { name: "offline-first apps", keys: ["offline", "no internet", "offline first"], projects: ["beam-share", "crowdmate"] },
-  { name: "full-stack web apps", keys: ["full stack", "fullstack", "web app", "web apps", "mern", "e commerce", "ecommerce"], projects: ["taskflow", "pulse", "pixelstore", "humanize-ai", "crowdmate"] },
-  { name: "backend and APIs", keys: ["backend", "back end", "api", "apis", "server", "rest"], projects: ["taskflow", "tokenomy", "blackbox", "termguard"] },
+  { name: "full-stack web apps", keys: ["full stack", "fullstack", "web app", "web apps", "mern", "e commerce", "ecommerce"], projects: ["taskflow", "pulse", "codeladder", "pixelstore", "humanize-ai", "crowdmate"] },
+  { name: "backend and APIs", keys: ["backend", "back end", "api", "apis", "server", "rest"], projects: ["taskflow", "webhookos", "cronforge", "jobshield", "tokenomy", "blackbox", "termguard"] },
   { name: "DevOps and incident tooling", keys: ["devops", "sre", "incident", "incidents", "outage", "outages", "monitoring", "logs"], projects: ["blackbox", "tokenomy"] },
   { name: "team work", keys: ["team", "teamwork", "collaboration", "hackathon"], projects: ["paroh", "habit-tracker"] },
 ];
