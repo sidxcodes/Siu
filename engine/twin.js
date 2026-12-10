@@ -42,7 +42,7 @@ const RX = {
   hackathon: /\b(hackathons?|gateways|competition\w*)\b/i,
   list: /\b((all|list|which|what|how many) (of )?(his |your |the )?projects|what (has|did|have) (he|you) (built|build|made|make|shipped|created?)|projects\s*\??$|portfolio)\b/i,
   about: /\b(who is (siddharth|he|sid)|about (siddharth|him|yourself)|introduce|summary|tell me about (him|yourself|siddharth)|quick intro|elevator pitch|why (should (we|i)|hire)|describe (him|siddharth))\b/i,
-  uses: /\b((which|what) (project|projects|work)|(has|did|does|do|can) (he|you) (use|used|know|work with|worked with|build with|built with|have experience|familiar)|experience (with|in)|(does|do|can|did) (he|you) (write|do|build|make|work on|have|know)|shows?|used)\b/i,
+  uses: /\b((which|what) (project|projects|work)|(has|did|does|do|can) (he|you) (use|used|know|work with|worked with|work on|worked on|build with|built with|have experience|familiar)|experience (with|in)|(does|do|can|did) (he|you) (write|do|build|make|work on|have|know)|shows?|used)\b/i,
   more: /^(tell me more|more|go on|continue|and\??|details?|more details|elaborate|explain more|go deeper)[\s?!.]*$/i,
   next: /^(next( one| project)?|another( one| project)?|what else)[\s?!.]*$/i,
   // About one project
@@ -214,7 +214,9 @@ export function createTwin({ profile, projects, chunks, qa = [] }) {
     const topic = findTopic(q);
     if ((skillsAsked.length || topic) && (RX.uses.test(q) || RX.skills.test(q) || RX.list.test(q))) {
       const r = make("skill");
-      if (skillsAsked.length) {
+      // a broad skill with no project of its own ("machine learning") is better answered by its topic
+      const useTopic = topic && !skillsAsked.some((s) => (have.get(s) || []).length);
+      if (skillsAsked.length && !useTopic) {
         const lines = skillsAsked.slice(0, 3).map((s) => {
           const used = (have.get(s) || []).map((x) => bySlug.get(x)).filter(Boolean);
           used.slice(0, 4).forEach((p) => r.projects.includes(p.slug) || r.projects.push(p.slug));
@@ -234,7 +236,7 @@ export function createTwin({ profile, projects, chunks, qa = [] }) {
       return done(r);
     }
 
-    if (RX.resume.test(q)) return done(make("resume", { text: `Here's ${name}'s one-page résumé: [download the PDF](${profile.resume_url}).\n\nIn short: MCA student (graduating 2027), BCA with 8.2 CGPA, an AI/ML internship at ZetaCoding, and 16 shipped projects.`, followups: ["What did he do in his internship?", "What is his tech stack?"] }));
+    if (RX.resume.test(q)) return done(make("resume", { text: `Here's ${name}'s one-page résumé: [download the PDF](${profile.resume_url}).\n\nIn short: MCA student (graduating 2027), BCA with 8.2 CGPA, an AI/ML internship at ZetaCoding, and 20 shipped projects.`, followups: ["What did he do in his internship?", "What is his tech stack?"] }));
     if (RX.avail.test(q) && !/\b(intern(ship)? (at|experience)|where did)\b/i.test(q)) {
       const r = make("availability");
       r.text = `Yes. ${name} is looking for ${lower(profile.looking_for)}${cite(r, resumeAbout(/summary/i))} He's happy to talk about relocation, remote work and start dates directly: **${profile.email}**.`;
@@ -244,7 +246,7 @@ export function createTwin({ profile, projects, chunks, qa = [] }) {
     if (RX.hackathon.test(q)) { const r = make("hackathon", { projects: ["paroh"] }); r.text = `${profile.hackathons[0]}${cite(r, resumeAbout(/hackathon/i))}`; r.followups = ["What is Paroh?", "How was Paroh built?"]; return done(r); }
     if (RX.exp.test(q) && !RX.skills.test(q)) {
       const r = make("experience"); const e = profile.experience[0];
-      r.text = `**${e.role}** at **${e.org}**, ${e.when}:${cite(r, resumeAbout(/internship/i))}\n${e.points.map((x) => `- ${x.replace(/^Built/, "He built").replace(/^Connected/, "He connected")}`).join("\n")}\n\nOn top of that, he has shipped 16 projects of his own, several with real users in mind and full test suites.`;
+      r.text = `**${e.role}** at **${e.org}**, ${e.when}:${cite(r, resumeAbout(/internship/i))}\n${e.points.map((x) => `- ${x.replace(/^Built/, "He built").replace(/^Connected/, "He connected")}`).join("\n")}\n\nOn top of that, he has shipped 20 projects of his own, several with real users in mind and full test suites.`;
       r.followups = ["Give me a quick tour of his projects", "Which project shows machine learning?", "What is his education?"];
       return done(r);
     }

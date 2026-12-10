@@ -32,7 +32,7 @@ test("health and profile", async () => {
   assert.deepEqual(await (await get("/api/health")).json(), { ok: true, mode: "basic" });
   const p = await (await get("/api/profile")).json();
   assert.equal(p.profile.ai_name, "Siu");
-  assert.equal(p.projects.length, 16);
+  assert.equal(p.projects.length, 20);
   assert.equal(p.profile.gemini, false);
 });
 
